@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pane — Privacy Policy</title>
+<meta name="description" content="Privacy policy for Pane, a Chrome extension that scores Airbnb listings using your own language-model API key.">
+<style>
+  :root {
+    --ink: #1c1c1e;
+    --ink-soft: #3a3a3c;
+    --ink-faint: #6b6b70;
+    --rule: rgba(0,0,0,0.08);
+    --bg: #f5f5f4;
+    --surface: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 24px 96px;
+  }
+  main {
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 48px 48px 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .brand-tile {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: rgba(255,255,255,0.92);
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #c4c4c4;
+  }
+  .brand-name {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .updated {
+    color: var(--ink-faint);
+    font-size: 14px;
+    margin: 0 0 32px;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 36px 0 12px;
+    color: var(--ink);
+  }
+  p, ul { color: var(--ink-soft); margin: 0 0 14px; }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13.5px;
+    background: #f0f0ee;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+    margin: 36px 0;
+  }
+  footer {
+    max-width: 640px;
+    margin: 24px auto 0;
+    padding: 0 48px;
+    color: var(--ink-faint);
+    font-size: 13px;
+    text-align: center;
+  }
+  @media (max-width: 560px) {
+    body { padding: 24px 16px 48px; }
+    main { padding: 32px 24px 40px; border-radius: 12px; }
+    footer { padding: 0 16px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <div class="brand-tile" aria-hidden="true"><div class="brand-dot"></div></div>
+    <div class="brand-name">Pane</div>
+  </div>
+
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 2026-04-09</p>
+
+  <p>Pane is a Chrome extension that scores Airbnb listings using a language model. It is fully client-side and BYOK (&ldquo;bring your own key&rdquo;): you provide your own OpenAI API key, and all requests go directly from your browser to OpenAI. There is no Pane backend, no Pane-operated server, and no account.</p>
+
+  <p>This policy describes what data the extension handles and where it goes.</p>
+
+  <h2>Who operates Pane</h2>
+  <p>Pane is a personal, non-commercial project. The developer does not run any server that receives data from the extension and has no way to see what listings you view, what you score, or what key you use.</p>
+
+  <h2>Data the extension reads</h2>
+  <p>When you visit a listing on <code>https://www.airbnb.com/*</code>, Pane reads the following from the page you are already viewing:</p>
+  <ul>
+    <li>Listing metadata: title, price, nightly/total price, currency, rating, review count, coordinates, property type, bedrooms/beds/bathrooms, check-in/check-out dates, description, amenities, photos, host name, Airbnb subscores.</li>
+    <li>Reviews: up to the 24 highest-signal reviews, captured by passively observing the responses that Airbnb&rsquo;s own frontend fetches while rendering the page. Pane does not originate requests to Airbnb&rsquo;s API.</li>
+    <li>Calendar pricing data, when Airbnb&rsquo;s frontend fetches it.</li>
+  </ul>
+  <p>Pane does not read pages outside <code>www.airbnb.com</code>.</p>
+
+  <h2>Data the extension stores on your device</h2>
+  <p>All of the following is stored locally in Chrome&rsquo;s extension storage on your computer. None of it is synced to any server operated by Pane.</p>
+  <ul>
+    <li>Your OpenAI API key (you enter it yourself in Settings).</li>
+    <li>Your selected model name.</li>
+    <li>Your preferences: the tags you tap and the free-text notes you write in the Preferences view.</li>
+    <li>A generated &ldquo;persona&rdquo; derived from those preferences (made by a one-time call to OpenAI when you click Save).</li>
+    <li>A cache of previously computed scores, keyed by listing ID, dates, and a hash of your persona. Cache entries expire after 4&ndash;24 hours.</li>
+  </ul>
+  <p>You can delete all of this at any time by clicking &ldquo;Reset all data&rdquo; in the popup, or by removing the extension.</p>
+
+  <h2>Data sent to OpenAI (the model provider you chose)</h2>
+  <p>When the extension scores a listing, it sends the following directly from your browser to <code>https://api.openai.com/*</code> using the API key you provided:</p>
+  <ul>
+    <li>The listing data read above (metadata, reviews, amenities, calendar pricing).</li>
+    <li>Your preferences / generated persona.</li>
+    <li>A prompt that asks the model to score the listing across six categories and produce a verdict.</li>
+  </ul>
+  <p>These requests are made under your own OpenAI account. They are subject to OpenAI&rsquo;s privacy policy and data-usage terms, not Pane&rsquo;s. Pane does not see, log, or proxy these requests.</p>
+
+  <h2>Data sent to OpenStreetMap (nearby amenities)</h2>
+  <p>To show nearby transit, convenience stores, supermarkets, and cafes, the extension sends the listing&rsquo;s latitude and longitude to the public OpenStreetMap Overpass API at one of:</p>
+  <ul>
+    <li><code>https://overpass-api.de/*</code></li>
+    <li><code>https://overpass.kumi.systems/*</code></li>
+    <li><code>https://overpass.openstreetmap.ru/*</code></li>
+  </ul>
+  <p>These requests contain only the listing&rsquo;s coordinates and category filters. They do not contain your API key, your preferences, any review text, or any information about you. Multiple mirrors are listed as failovers.</p>
+
+  <h2>Data the extension does not collect</h2>
+  <ul>
+    <li>Pane does not collect analytics, telemetry, crash reports, or usage statistics.</li>
+    <li>Pane does not track which listings you view.</li>
+    <li>Pane does not sell or share data with any third party. (The developer has no data to sell or share.)</li>
+    <li>Pane does not read pages outside <code>www.airbnb.com</code>.</li>
+    <li>Pane does not read your browsing history or your bookmarks.</li>
+    <li>Pane does not access your location, camera, microphone, contacts, or files.</li>
+  </ul>
+
+  <h2>Permissions the extension requests</h2>
+  <ul>
+    <li><code>activeTab</code> &mdash; so the extension can inject its UI into the Airbnb tab you are currently viewing when you click the action button.</li>
+    <li><code>storage</code> &mdash; to save your API key, preferences, and score cache locally in your browser.</li>
+    <li>Access to <code>https://www.airbnb.com/*</code> &mdash; to read listings and observe the responses Airbnb&rsquo;s own frontend fetches.</li>
+    <li>Access to <code>https://api.openai.com/*</code> &mdash; so scoring requests can go directly from your browser to OpenAI with your own key.</li>
+    <li>Access to the three OpenStreetMap Overpass mirrors &mdash; for the nearby-amenities feature described above.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Pane is not directed at children under 13 and does not knowingly collect any data from children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the &ldquo;Last updated&rdquo; date at the top will change. Because the extension has no server, the only way to receive updated terms is to install an updated version of the extension from the Chrome Web Store.</p>
+
+  <h2>Contact</h2>
+  <p>This is a personal project. Please file issues or questions on the project&rsquo;s public repository.</p>
+</main>
+<footer>Pane &middot; a quiet second opinion on Airbnb listings</footer>
+</body>
+</html>
